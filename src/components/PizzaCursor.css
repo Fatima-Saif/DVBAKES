@@ -1,0 +1,143 @@
+body.pizza-cursor-active,
+body.pizza-cursor-active a,
+body.pizza-cursor-active button,
+body.pizza-cursor-active [role='button'],
+body.pizza-cursor-active [role='tab'] {
+  cursor: none !important;
+}
+
+body.pizza-cursor-active input,
+body.pizza-cursor-active textarea,
+body.pizza-cursor-active select {
+  cursor: text !important;
+}
+
+/* Trailing soft ring centered on pointer */
+.pizza-cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: opacity 0.15s ease;
+}
+
+.cursor-ring-circle {
+  position: absolute;
+  top: -19px;
+  left: -19px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(21, 18, 16, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease,
+    border-style 0.18s ease;
+}
+
+.pizza-cursor-trail.on-red .cursor-ring-circle {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.pizza-cursor-trail.mode-pointer .cursor-ring-circle {
+  transform: scale(1.28);
+  border-color: var(--red);
+  border-width: 2px;
+}
+
+.pizza-cursor-trail.on-red.mode-pointer .cursor-ring-circle {
+  border-color: #ffffff;
+}
+
+.pizza-cursor-trail.mode-pizza .cursor-ring-circle {
+  transform: scale(1.42);
+  border-style: dashed;
+  border-width: 2px;
+  border-color: var(--red);
+  animation: cursorRingSpin 5s linear infinite;
+}
+
+.pizza-cursor-trail.mode-pressed .cursor-ring-circle {
+  transform: scale(0.72);
+  border-color: var(--red);
+}
+
+/* Crisp compact pill offset cleanly below-right so it never covers toppings */
+.cursor-slice-pill {
+  position: absolute;
+  top: 22px;
+  left: 20px;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1.5px solid #ffffff;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Primary 0-lag pizza-slice pointer: tip aligned exactly at (0,0) */
+.pizza-cursor-main {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  margin-left: -2px;
+  margin-top: -2px;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.14s ease;
+  filter: drop-shadow(0 2px 3px rgba(21, 18, 16, 0.25));
+}
+
+.cursor-slice-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: 2px 2px;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pizza-cursor-main.mode-pointer .cursor-slice-svg {
+  transform: scale(1.18) rotate(-10deg);
+}
+
+.pizza-cursor-main.mode-pizza .cursor-slice-svg {
+  transform: scale(1.12) rotate(8deg);
+}
+
+.pizza-cursor-main.mode-pressed .cursor-slice-svg {
+  transform: scale(0.84) rotate(-6deg);
+}
+
+.pizza-click-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+.burst-crumb {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+}
+
+@keyframes cursorRingSpin {
+  from {
+    transform: scale(1.42) rotate(0deg);
+  }
+  to {
+    transform: scale(1.42) rotate(360deg);
+  }
+}

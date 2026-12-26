@@ -1,0 +1,43 @@
+.crav-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.preloader-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.preloader-slice {
+  width: 74px;
+  height: 74px;
+  filter: drop-shadow(0 8px 0 rgba(21, 18, 16, 0.25));
+}
+
+.preloader-word {
+  font-family: var(--font-sticker);
+  font-size: clamp(3rem, 11vw, 5.8rem);
+  line-height: 0.9;
+  color: #ffffff;
+  -webkit-text-stroke: 6px var(--ink);
+  paint-order: stroke fill;
+  letter-spacing: 0.02em;
+}
+
+.preloader-status {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  letter-spacing: 0.04em;
+  color: #ffda57;
+  text-transform: uppercase;
+}
